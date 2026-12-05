@@ -13,9 +13,10 @@ class Program
         int sum = 0;
         for (int i = 1; i <= n; i++)
         {
-            sum += i;
+            Console.WriteLine($"The square of {i} is {i * i}");
+            sum += i*i;
         }
 
-        Console.WriteLine($"Hello {name}, the sum from 1 to {n} is {sum}");
+        Console.WriteLine($"Hello {name}, the sum of squares from 1 to {n} is {sum}");
     }
 }
