@@ -4,19 +4,43 @@ class Program
 {
     static void Main()
     {
-        Console.Write("Enter your name: ");
-        string name = Console.ReadLine();
+        Console.Write("Enter first number: ");
+        int firstNumber = int.Parse(Console.ReadLine());
 
-        Console.Write("Enter a number: ");
-        int n = int.Parse(Console.ReadLine());
+        Console.Write("Enter second number: ");
+        int secondNumber = int.Parse(Console.ReadLine());
 
-        int sum = 0;
-        for (int i = 1; i <= n; i++)
+
+       Console.Write("Enter operation (+, -, *, /): ");
+        string operation = Console.ReadLine();
+        try
         {
-            Console.WriteLine($"The square of {i} is {i * i}");
-            sum += i*i;
+            int result = calculateOpration(firstNumber, secondNumber, operation);
+            Console.WriteLine($"The result of {firstNumber} {operation} {secondNumber} is {result}");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine($"Error: {ex.Message}");
         }
 
-        Console.WriteLine($"Hello {name}, the sum of squares from 1 to {n} is {sum}");
+    }
+   static int calculateOpration(int firstNumber, int secondNumber, string operation)
+    {
+        switch (operation)
+        {
+            case "+":
+                return firstNumber + secondNumber;
+            case "-":
+                return firstNumber - secondNumber;
+            case "*":
+                return firstNumber * secondNumber;
+            case "/":
+                if (secondNumber != 0)
+                    return firstNumber / secondNumber;
+                else
+                    throw new DivideByZeroException("Cannot divide by zero.");
+            default:
+                throw new InvalidOperationException("Invalid operation.");
+        }
     }
 }
