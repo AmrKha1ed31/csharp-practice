@@ -1,6 +1,3 @@
-# csharp-practice
-
-markdown
 # C# Practice
 
 Practice projects while learning C# and .NET.
