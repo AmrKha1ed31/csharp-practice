@@ -22,7 +22,7 @@ internal class Program
         {
             Console.WriteLine(array[i]);
         }
-        double average = CalculateAverage(sum, size);
+       Console.WriteLine($"Average: {CalculateAverage(sum, size)}");
 
     }
     static double CalculateAverage(double sum, int size)
