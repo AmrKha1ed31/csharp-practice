@@ -1,46 +1,29 @@
 ﻿using System;
+using System.Diagnostics.CodeAnalysis;
 
-class Program
+internal class Program
 {
-    static void Main()
+    private static void Main(string[] args)
     {
-        Console.Write("Enter first number: ");
-        int firstNumber = int.Parse(Console.ReadLine());
+        Console.Write("Enter the size of array: ");
+        int size = int.Parse(Console.ReadLine());
 
-        Console.Write("Enter second number: ");
-        int secondNumber = int.Parse(Console.ReadLine());
-
-
-       Console.Write("Enter operation (+, -, *, /): ");
-        string operation = Console.ReadLine();
-        try
+        int[] a = new int[size];
+        double sum = 0;
+        for (int i = 0; i < size; i++)
         {
-            int result = calculateOpration(firstNumber, secondNumber, operation);
-            Console.WriteLine($"The result of {firstNumber} {operation} {secondNumber} is {result}");
-        }
-        catch (Exception ex)
-        {
-            Console.WriteLine($"Error: {ex.Message}");
+            Console.WriteLine($"Enter element number {i + 1}:");
+            int number = int.Parse(Console.ReadLine());
+
+            a[i] = number;
+            sum += number;
         }
 
-    }
-   static int calculateOpration(int firstNumber, int secondNumber, string operation)
-    {
-        switch (operation)
+        for (int i = size - 1; i >= 0; i--)
         {
-            case "+":
-                return firstNumber + secondNumber;
-            case "-":
-                return firstNumber - secondNumber;
-            case "*":
-                return firstNumber * secondNumber;
-            case "/":
-                if (secondNumber != 0)
-                    return firstNumber / secondNumber;
-                else
-                    throw new DivideByZeroException("Cannot divide by zero.");
-            default:
-                throw new InvalidOperationException("Invalid operation.");
+            Console.WriteLine(a[i]);
         }
+        double average = sum / size;
+        Console.WriteLine($"Average: {average}");
     }
 }
