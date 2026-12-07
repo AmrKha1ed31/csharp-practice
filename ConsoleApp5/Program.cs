@@ -34,6 +34,6 @@ internal class Program
         {
             throw new DivideByZeroException("Size cannot be zero when calculating average.");
         }
-      
+      return sum/size;
     }
 }
