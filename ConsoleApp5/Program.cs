@@ -8,7 +8,7 @@ internal class Program
         int size = int.Parse(Console.ReadLine());
  if (size <1)
  {
-            Console.WriteLine("the zise sholud be bigger than 0");
+            Console.WriteLine("size sholud be bigger than 0");
  }
      else {  
          
