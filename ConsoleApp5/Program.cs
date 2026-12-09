@@ -6,11 +6,13 @@ internal class Program
     {
         Console.Write("Enter the size of array: ");
         int size = int.Parse(Console.ReadLine());
- if (size ==0)
+ if (size <1)
  {
             Console.WriteLine("the zise sholud be bigger than 0");
  }
-        int[] array = new int[size];
+     else {  
+         
+         int[] array = new int[size];
         double sum = 0;
         for (int i = 0; i < size; i++)
         {
@@ -28,12 +30,9 @@ internal class Program
        Console.WriteLine($"Average: {CalculateAverage(sum, size)}");
 
     }
+    }
     static double CalculateAverage(double sum, int size)
     {
-        if (size == 0)
-        {
-            throw new DivideByZeroException("Size cannot be zero when calculating average.");
-        }
       return sum/size;
     }
 }
