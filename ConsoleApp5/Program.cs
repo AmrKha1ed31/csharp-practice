@@ -47,15 +47,15 @@ internal class Program
         Console.WriteLine($"The student with the highest grade is: {topStudent}");
 
     }
-    static string compare(Student s1, Student s2,Student s3)
-    {
-       
-         string top = s1.Name;
-         double max = s1.Grade;
-         if (s2.Grade > max) { max = s2.Grade; top = s2.Name; }
-         if (s3.Grade > max) { max = s3.Grade; top = s3.Name; }
-        return top;
+  static string compare(Student s1, Student s2, Student s3)
+{
 
-        }
+    string top = s1.GetName();
+    double max = s1.GetGrade();
+    if (s2.GetGrade() > max) { max = s2.GetGrade(); top = s2.GetName(); }
+    if (s3.GetGrade() > max) { max = s3.GetGrade(); top = s3.GetName(); }
+    return top;
+
+}
     }
 }
